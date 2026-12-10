@@ -1,0 +1,7 @@
+{
+  "feed": "https://github.com/vale-cli/reStructuredText/releases.atom",
+  "vale_version": ">=3.31.0",
+  "license_files": [
+    "LICENSE"
+  ]
+}

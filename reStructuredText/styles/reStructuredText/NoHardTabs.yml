@@ -1,0 +1,20 @@
+extends: existence
+message: "Indent with spaces, not a tab."
+link: https://github.com/PyCQA/doc8
+level: warning
+nonword: true
+# doc8's D003.
+scope: 'raw & ~doc(pre)'
+tokens:
+  - '\t'
+tests:
+  - name: fires
+    format: rst
+    input: "Title\n=====\n\n*\tAn item.\n"
+    want: |
+      4:2:reStructuredText.NoHardTabs:Indent with spaces, not a tab.
+
+  - name: clean
+    format: rst
+    input: "Title\n=====\n\n* An item.\n"
+    want: ""

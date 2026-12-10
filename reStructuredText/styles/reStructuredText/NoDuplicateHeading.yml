@@ -1,0 +1,18 @@
+extends: metric
+message: "Another section beside this one has the same title."
+level: warning
+# docutils names a section's target after its title, and two of one name
+# leave neither reachable.
+scope: 'raw & doc(:heading)'
+formula: heading_seen_beside > 0
+tests:
+  - name: fires
+    format: rst
+    input: "Title\n=====\n\nSetup\n-----\n\nText.\n\nSetup\n-----\n\nText.\n"
+    want: |
+      9:1:reStructuredText.NoDuplicateHeading:Another section beside this one has the same title.
+
+  - name: clean
+    format: rst
+    input: "Title\n=====\n\nOne\n---\n\nDetails\n~~~~~~~\n\nTwo\n---\n\nDetails\n~~~~~~~\n\nText.\n"
+    want: ""

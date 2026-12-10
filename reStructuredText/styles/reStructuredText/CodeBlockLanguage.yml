@@ -1,0 +1,18 @@
+extends: occurrence
+message: "Say what language the code block is in."
+link: https://www.sphinx-doc.org/en/master/usage/restructuredtext/directives.html#directive-code-block
+level: warning
+scope: meta.class.language
+token: '\S'
+min: 1
+tests:
+  - name: fires
+    format: rst
+    input: "Title\n=====\n\n.. code-block::\n\n   x = 1\n"
+    want: |
+      4:1:reStructuredText.CodeBlockLanguage:Say what language the code block is in.
+
+  - name: clean
+    format: rst
+    input: "Title\n=====\n\n.. code-block:: python\n\n   x = 1\n\nLiteral::\n\n   y\n"
+    want: ""

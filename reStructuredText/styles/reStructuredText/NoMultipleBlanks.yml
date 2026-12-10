@@ -1,0 +1,20 @@
+extends: existence
+message: "Leave one blank line, not several."
+level: warning
+nonword: true
+scope: 'raw & ~doc(pre)'
+tokens:
+  - '(?<=\n)(?<!\S[ \t]*\n)[ \t]*\n'
+action:
+  name: remove
+tests:
+  - name: fires
+    format: rst
+    input: "Title\n=====\n\n\nText.\n"
+    want: |
+      4:1:reStructuredText.NoMultipleBlanks:Leave one blank line, not several.
+
+  - name: clean
+    format: rst
+    input: "Title\n=====\n\nText.\n"
+    want: ""

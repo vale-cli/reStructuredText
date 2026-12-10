@@ -1,0 +1,24 @@
+extends: existence
+message: "End the file with a newline."
+link: https://github.com/PyCQA/doc8
+level: warning
+nonword: true
+# doc8's D005.
+scope: raw
+tokens:
+  - '[^\n]\z'
+action:
+  name: edit
+  params:
+    - [suffix, "\n"]
+tests:
+  - name: fires
+    format: rst
+    input: "Title\n=====\n\nText."
+    want: |
+      4:5:reStructuredText.SingleTrailingNewline:End the file with a newline.
+
+  - name: clean
+    format: rst
+    input: "Title\n=====\n\nText.\n"
+    want: ""

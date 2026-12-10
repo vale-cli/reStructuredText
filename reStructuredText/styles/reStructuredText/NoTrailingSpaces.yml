@@ -1,0 +1,22 @@
+extends: existence
+message: "Remove the trailing space."
+link: https://github.com/PyCQA/doc8
+level: warning
+nonword: true
+# doc8's D002.
+scope: 'raw & ~doc(pre)'
+tokens:
+  - '(?<![ \t])[ \t]+$'
+action:
+  name: remove
+tests:
+  - name: fires
+    format: rst
+    input: "Title\n=====\n\nText. \n"
+    want: |
+      4:6:reStructuredText.NoTrailingSpaces:Remove the trailing space.
+
+  - name: clean
+    format: rst
+    input: "Title\n=====\n\nText.\n"
+    want: ""
