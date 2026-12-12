@@ -13,11 +13,7 @@ jobs:
       # The license travels inside the archive users install.
       - run: cp LICENSE reStructuredText/
 
-      # GitHub serves the asset for `restructuredtext.zip` too, and Vale looks for a
-      # directory named after the URL, so the archive carries both spellings.
-      # The copy needs the runner's case-sensitive filesystem.
-      - run: cp -r reStructuredText restructuredtext
-      - run: zip -r reStructuredText.zip reStructuredText restructuredtext -x "*.DS_Store"
+      - run: zip -r reStructuredText.zip reStructuredText -x "*.DS_Store"
 
       - name: Upload style to release
         uses: svenstaro/upload-release-action@v2
