@@ -1,5 +1,17 @@
 # reStructuredText [![Build + Test](https://github.com/vale-cli/reStructuredText/actions/workflows/main.yml/badge.svg)](https://github.com/vale-cli/reStructuredText/actions/workflows/main.yml) ![Vale version](https://img.shields.io/badge/vale-%3E%3D%20v3.31.0-blue.svg) ![license](https://img.shields.io/github/license/mashape/apistatus.svg)
 
+> [!IMPORTANT]
+> This package is deprecated. Its rules are now part of [Markup](https://github.com/vale-cli/Markup), which holds the markup rules for every format Vale reads. This repository gets no further changes.
+
+The style is there as `RstLint`, so a project changes its package and the style it names:
+
+```ini
+Packages = Markup
+
+[*.rst]
+BasedOnStyles = RstLint
+```
+
 Markup rules for reStructuredText as a [Vale](https://github.com/vale-cli/vale) style: the checks [`doc8`](https://github.com/PyCQA/doc8) makes, the mistakes docutils warns about, and the conventions Sphinx projects keep.
 
 This style is for teams that already run Vale and want their markup rules in the same pass as their prose rules.
